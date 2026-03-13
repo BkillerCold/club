@@ -8,7 +8,7 @@ import java.util.ArrayList;
 public class Club
 {
     // Define any necessary fields here ...
-    private ArrayList<Membership>members;
+    private ArrayList<Membership> members;
     /**
      * Constructor for objects of class Club
      */
@@ -34,5 +34,39 @@ public class Club
     public int numberOfMembers()
     {
         return members.size();
+    }
+    public int joinedInMonth(int month)
+    {
+        if(month < 1 || month > 12){
+            System.out.println("Error, between 0 and 12 please");
+            return 0;
+        }
+        int count = 0;
+        for(int i = 0; i < members.size(); i++){
+            Membership m = members.get(i);
+            if(m.getMonth() == month){
+                count++;
+            }
+        }
+        return count;
+    }
+    public ArrayList<Membership> purge(int month, int year)
+    {
+        ArrayList<Membership> purged = new ArrayList<>();
+        if(month < 1 || month > 12){
+            System.out.println("Error, between 0 and 12 please");
+            return purged;
+        }
+        for(int i = 0; i < members.size();){
+            Membership m = members.get(i);
+            if(m.getMonth() == month && m.getYear() == year){
+                purged.add(m);
+                members.remove(m);
+            }
+            else{
+                i++;
+            }
+        }
+        return purged;
     }
 }
